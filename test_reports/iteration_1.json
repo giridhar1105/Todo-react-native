@@ -1,0 +1,44 @@
+{
+  "summary": "Backend + Frontend regression test on TaskOrbit. Backend pytest: 7/7 passed (auth register/login/me, tasks CRUD, toggle, stats, isolation). Frontend UI verified end-to-end on mobile viewport (390x844) via Expo web preview: login, tasks dashboard (stats card, search, filter chips, FAB, list, toggle), task-editor (create with priority/category), profile screen (stats + logout). Discovered ONE UX bug: Tasks screen does not auto-refresh after creating/editing a task in /task-editor because index.tsx uses useEffect instead of useFocusEffect - the new task exists in backend (profile stats update) but is not visible in the list until pull-to-refresh.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "app/(tabs)/index.tsx",
+        "issue": "Task list not refreshed when returning from task-editor (create/edit). Backend persists correctly (profile 'Total' increments) but the FlatList still shows stale data until user pull-to-refreshes. Should use useFocusEffect from expo-router or navigation params to trigger a reload.",
+        "testID": "tasks-list",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_taskorbit.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Replace `useEffect(() => { load(); }, [load])` in /app/frontend/app/(tabs)/index.tsx with `useFocusEffect(useCallback(() => { load(); }, [load]))` so the Tasks screen reloads whenever the user returns from the task-editor (create or edit) or switches back to the Tasks tab.",
+    "Optional: also reload on Profile tab focus so stats reflect the latest data."
+  ],
+  "critical_code_review_comments": [
+    "GET /api/tasks/stats works only because there is no GET /api/tasks/{task_id} route; if one is later added, route ordering must be kept (stats before {task_id}).",
+    "JWT_SECRET falls back to a hardcoded default ('taskorbit-dev-secret-change-me') when env var is missing - acceptable for dev but should be required in production."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_taskorbit.py (created)"
+  ],
+  "success_rate": {
+    "backend": "100% (7/7)",
+    "frontend": "~92% (11/12 flows OK; task-list refresh after editor is broken)"
+  },
+  "seed_data_creation": "No permanent seed data created. Test users of form test_<uuid>@taskorbit.app are added by pytest (demo user password/data left unchanged; toggled task reverted; test tasks deleted).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Frontend auth testIDs are prefixed 'auth-' (auth-email-input, auth-password-input, auth-submit-button, auth-toggle-password, auth-switch-mode). Task editor uses testIDs editor-title, editor-description, editor-priority-{low|medium|high}, editor-category-{General|Work|Personal|Shopping|Health|Learning}, editor-scheduled-date/time, editor-deadline-date/time, editor-save, editor-close. Tasks list uses tasks-list, task-card-<id>, task-toggle-<id>, filter-{all|active|completed|high}, search-input, stats-card, add-task-fab. Profile uses profile-name, profile-email, logout-button. Demo user creds: demo@taskorbit.app / demo1234.",
+  "rca_of_issue": "RCA - Task list stale after editor: /app/frontend/app/(tabs)/index.tsx line 59 uses `useEffect(() => { load(); }, [load])`. Since load's identity is stable (token unchanged), the effect only runs once on mount. When task-editor navigates back via router.back(), the Tasks screen is remounted only if it was fully unmounted, but in expo-router tabs the screen stays mounted, so load() is not called again. Fix: import `useFocusEffect` from 'expo-router' (or '@react-navigation/native') and wrap the loader so it re-runs on every screen focus. Reproduction: 1) login demo user 2) tap FAB 3) fill title 'Repro' 4) tap Add task 5) observe: task 'Repro' does NOT appear in list, but Profile tab shows increased 'Total' count. 6) pull-to-refresh on Tasks -> task now appears."
+}
