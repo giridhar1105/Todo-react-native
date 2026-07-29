@@ -1,0 +1,157 @@
+{
+  "app_name": "TaskOrbit",
+  "personality": "7 Dark-First Utility structure with 6 Glass / Luxe surfaces",
+  "personality_one_liner": "A premium, productivity-focused dark interface that balances tactical speed with cinematic glass surfaces and electric lime accents.",
+  "color": {
+    "surface": "#0a0a0a",
+    "onSurface": "#ffffff",
+    "surfaceSecondary": "#141414",
+    "onSurfaceSecondary": "#a3a3a3",
+    "surfaceTertiary": "#1f1f1f",
+    "onSurfaceTertiary": "#e5e5e5",
+    "surfaceInverse": "#ffffff",
+    "onSurfaceInverse": "#000000",
+    "brand": "#ccff00",
+    "brandPrimary": "#ccff00",
+    "onBrandPrimary": "#000000",
+    "brandSecondary": "#b5ff00",
+    "onBrandSecondary": "#000000",
+    "brandTertiary": "#293300",
+    "onBrandTertiary": "#ccff00",
+    "success": "#00e676",
+    "onSuccess": "#000000",
+    "warning": "#ff9800",
+    "onWarning": "#000000",
+    "error": "#ff3d00",
+    "onError": "#ffffff",
+    "info": "#00e5ff",
+    "onInfo": "#000000",
+    "border": "#262626",
+    "borderStrong": "#404040",
+    "divider": "#1a1a1a"
+  },
+  "typography": {
+    "displayFontFamily": "Geist",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous outer margins with tightly grouped content modules. Safe area clearance is strict. Avoid floating components without intentional padding.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use frosted glass on the bottom tab bar when content scrolls behind.",
+      "Use glass on sticky headers over scrolling task lists.",
+      "Use glass for the 'Add Task' bottom sheet handle/header."
+    ],
+    "dont's": [
+      "Never apply glass to individual task rows or chips.",
+      "Do not blur form fields or body text regions."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Auth (Login/Signup)",
+      "purpose": "A premium entry point with abstract geometric hero texture.",
+      "states": {
+        "loading": "Spinner over brand tinted backdrop.",
+        "empty": "N/A",
+        "error": "Standard error toast with retry button."
+      },
+      "layout": "Hero image at the top taking up 40% of the screen with a gradient-to-dark scrim fading into the solid `surface` background. The bottom 60% holds the email/password inputs (surfaceTertiary) and a full-width brandPrimary CTA pinned above the keyboard. No floating labels. Max weight 500 for titles."
+    },
+    {
+      "name": "Task Dashboard (Home)",
+      "purpose": "Command center showing progress stats, filter chips, and sorted task lists.",
+      "states": {
+        "loading": "Centered spinner.",
+        "empty": "Branded abstract SVG illustration + 'No active tasks' + primary CTA.",
+        "error": "Readable message + Retry button."
+      },
+      "layout": "Glass sticky header containing search bar and Progress stats card. A horizontally scrolling pinned row of filter chips (All / Active / Completed / High Priority) below the header. Below, a vertically scrolling list of Task Cards. Floating Action Button (FAB) at bottom right for Quick Add. The list items must have at least 56pt height and swipe-to-complete/delete actions."
+    },
+    {
+      "name": "Add / Edit Task (Bottom Sheet)",
+      "purpose": "Frictionless task entry with priority and deadline tagging.",
+      "states": {
+        "loading": "Spinner inside the save button.",
+        "empty": "N/A",
+        "error": "Inline text error below fields."
+      },
+      "layout": "Presented as a bottom sheet. Glass header with drag handle. Title input (large, borderless). Description input (multiline). Segmented control for Priority (Low, Medium, High). Row for Date-Time / Deadline selection. Sticky 'Save' primary CTA pinned to the keyboard/bottom edge."
+    },
+    {
+      "name": "Profile",
+      "purpose": "User management and high-level streak/productivity statistics.",
+      "states": {
+        "loading": "Skeleton UI for stats.",
+        "empty": "N/A",
+        "error": "Retry button."
+      },
+      "layout": "Top section features the user's professional headshot avatar centered over a subtle brandTertiary gradient backdrop. Clean, listed rows (surfaceSecondary with Phosphor icons) for settings, streaks, and Logout action."
+    }
+  ],
+  "images": {
+    "auth_hero_bg": {
+      "url": "https://images.unsplash.com/photo-1517241034903-9a4c3ab12f00?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwyfHxkYXJrJTIwYWJzdHJhY3QlMjBnZW9tZXRyaWMlMjB0ZXh0dXJlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODUzMDY2NTh8MA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1517241034903-9a4c3ab12f00?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwyfHxkYXJrJTIwYWJzdHJhY3QlMjBnZW9tZXRyaWMlMjB0ZXh0dXJlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3ODUzMDY2NTh8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Dark abstract geometric waves"
+    },
+    "profile_avatar": {
+      "url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwcm9maWxlJTIwaGVhZHNob3R8ZW58MHx8fHwxNzg1MzA2NjU4fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Professional profile headshot"
+    }
+  },
+  "haptics": {
+    "primary_button_press": "impactLight",
+    "task_complete_swipe": "notificationSuccess",
+    "task_delete_swipe": "impactMedium",
+    "tab_change": "selection",
+    "filter_chip_select": "impactLight"
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette provided. Do not introduce indigo, purple, or any blue hues. The primary accent is Electric Lime (#ccff00).",
+    "Maintain strict maximum font weight of 500 for all typography (Geist). Let size handle hierarchy.",
+    "Implement swipe actions using react-native-gesture-handler. Delete should swipe left, Complete should swipe right.",
+    "Use expo-linear-gradient as a scrim (transparent to surfaceInverse 70%+) over the auth_hero_bg image.",
+    "Ensure glassmorphism is implemented on the bottom tabs and sticky headers using expo-blur.",
+    "The smart sort algorithm should prioritize 'High Priority' first, then sort by 'Deadline (nearest first)'.",
+    "Ensure that 'Add Task' bottom sheet automatically adjusts to keyboard height (KeyboardAvoidingView or Gorhom's built-in handling) with the CTA sticky at the bottom.",
+    "Ensure haptic feedback is triggered appropriately based on the events map."
+  ]
+}
