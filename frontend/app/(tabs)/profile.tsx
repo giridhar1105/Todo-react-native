@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
+import { useFocusEffect } from "expo-router";
 import { colors, radius, spacing } from "@/src/theme";
 import { useAuth } from "@/src/auth";
 import { api } from "@/src/api";
@@ -31,6 +32,12 @@ export default function ProfileScreen() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load])
+  );
 
   const initial = (user?.name || user?.email || "?").charAt(0).toUpperCase();
 
